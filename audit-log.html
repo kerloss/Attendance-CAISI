@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAISI Attend - Audit Log</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- Audit Log CSS -->
+
+    <link rel="stylesheet" href="css/audit-log.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+    SIDEBAR
+====================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+
+            <div>
+                <h2>
+                    CAISI<span>Attend</span>
+                </h2>
+                <small>
+                    Employee System
+                </small>
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation">
+
+
+            <p class="menu-title">
+                MAIN
+            </p>
+
+
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>
+                    Dashboard
+                </span>
+            </a>
+
+
+            <a href="employees.html" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>
+                    Employees
+                </span>
+            </a>
+
+
+            <a href="attendance.html" class="nav-item">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>
+                    Attendance
+                </span>
+            </a>
+
+
+            <!-- ACTIVE -->
+
+            <a href="audit-log.html" class="nav-item active">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>
+                    Audit Log
+                </span>
+            </a>
+
+
+            <p class="menu-title">
+                MANAGEMENT
+            </p>
+
+
+            <a href="departments.html" class="nav-item">
+                <i class="fa-solid fa-building"></i>
+                <span>
+                    Departments
+                </span>
+            </a>
+
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>
+                    Reports
+                </span>
+            </a>
+
+
+            <p class="menu-title">
+                SYSTEM
+            </p>
+
+
+            <a href="settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>
+                    Settings
+                </span>
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <div class="user-profile">
+
+
+                <div class="avatar">
+                    AD
+                </div>
+
+
+                <div class="user-info">
+
+                    <strong>
+                        Admin User
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+
+                <button class="logout-btn" type="button">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =================================
+             TOPBAR
+        ================================== -->
+
+        <header class="topbar">
+
+
+            <div class="page-title">
+
+
+                <div>
+
+                    <h1>
+                        Audit Log
+                    </h1>
+
+                    <p>
+                        Track all attendance modifications
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+
+                <div class="current-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate">
+                        --
+                    </span>
+
+                </div>
+
+                <button class="icon-btn" id="themeToggle" type="button">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+
+                <button class="icon-btn notification" type="button">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button type="button" id="connectDataFile" class="btn btn-primary">
+                    <i class="fa-solid fa-database"></i>
+                    Connect Data File
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =================================
+             AUDIT LOG CONTENT
+        ================================== -->
+
+        <section class="audit-page">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="audit-page-header">
+
+                <div>
+
+                    <h2>
+                        Activity History
+                    </h2>
+
+                    <p>
+                        Review changes made to employee attendance records.
+                    </p>
+
+                </div>
+
+
+                <button class="audit-clear-btn" id="clearAuditLogs" type="button">
+
+                    <i class="fa-solid fa-trash-can"></i>
+
+                    Clear Logs
+
+                </button>
+
+            </div>
+
+
+
+            <!-- =================================
+                 STAT CARDS
+            ================================== -->
+
+            <div class="audit-stats">
+
+
+                <div class="audit-stat-card">
+
+                    <div class="audit-stat-icon blue">
+
+                        <i class="fa-solid fa-list"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Total Activities
+                        </span>
+
+                        <strong id="totalAuditLogs">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="audit-stat-card">
+
+                    <div class="audit-stat-icon green">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Modifications
+                        </span>
+
+                        <strong id="modificationCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="audit-stat-card">
+
+                    <div class="audit-stat-icon orange">
+
+                        <i class="fa-solid fa-user-shield"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Modified By
+                        </span>
+
+                        <strong id="adminCount">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="audit-stat-card">
+
+                    <div class="audit-stat-icon purple">
+
+                        <i class="fa-solid fa-calendar-day"></i>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Today
+                        </span>
+
+                        <strong id="todayAuditLogs">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 FILTER CARD
+            ================================== -->
+
+            <div class="card audit-filter-card">
+
+
+                <div class="filter-title">
+
+                    <div>
+
+                        <h3>
+                            Filter Activity
+                        </h3>
+
+                        <p>
+                            Search and filter audit records
+                        </p>
+
+                    </div>
+
+                    <i class="fa-solid fa-filter"></i>
+
+                </div>
+
+
+                <div class="audit-filters">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="filter-group search-group">
+
+                        <label>
+                            Search
+                        </label>
+
+
+                        <div class="input-with-icon">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="text" id="auditSearch" placeholder="Search employee or action...">
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DATE FROM -->
+
+                    <div class="filter-group">
+
+                        <label>
+                            From
+                        </label>
+
+                        <input type="date" id="auditDateFrom">
+
+                    </div>
+
+
+
+                    <!-- DATE TO -->
+
+                    <div class="filter-group">
+
+                        <label>
+                            To
+                        </label>
+
+                        <input type="date" id="auditDateTo">
+
+                    </div>
+
+
+
+                    <!-- ACTION -->
+
+                    <div class="filter-group">
+
+                        <label>
+                            Action
+                        </label>
+
+
+                        <select id="auditAction">
+
+                            <option value="all">
+                                All Actions
+                            </option>
+
+                            <option value="edit">
+                                Attendance Modified
+                            </option>
+
+                            <option value="checkin">
+                                Check In
+                            </option>
+
+                            <option value="checkout">
+                                Check Out
+                            </option>
+
+                            <option value="delete">
+                                Deleted
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="filter-buttons">
+
+                        <button class="audit-filter-btn" id="applyAuditFilter" type="button">
+
+                            <i class="fa-solid fa-filter"></i>
+
+                            Apply
+
+                        </button>
+
+
+                        <button class="audit-clear-filter-btn" id="clearAuditFilter" type="button">
+
+                            <i class="fa-solid fa-rotate-left"></i>
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 AUDIT TABLE
+            ================================== -->
+
+            <div class="card audit-table-card">
+
+
+                <div class="card-header">
+
+
+                    <div>
+
+                        <h3>
+                            Audit History
+                        </h3>
+
+                        <p id="auditResultText">
+                            Showing all activities
+                        </p>
+
+                    </div>
+
+
+                    <div class="audit-result-count">
+
+                        <span id="visibleAuditCount">
+                            0
+                        </span>
+
+                        Records
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="table-container">
+
+                    <table class="audit-table">
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Employee
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                                <th>
+                                    Change
+                                </th>
+
+                                <th>
+                                    Modified By
+                                </th>
+
+                                <th>
+                                    Date & Time
+                                </th>
+
+                                <th>
+                                    Details
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="auditTableBody">
+
+                            <tr>
+
+                                <td colspan="6" class="audit-empty">
+
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+
+                                    <strong>
+                                        No activity yet
+                                    </strong>
+
+                                    <span>
+                                        Attendance modifications will appear here.
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 DETAILS MODAL
+            ================================== -->
+
+            <div class="audit-modal" id="auditModal">
+
+                <div class="audit-modal-overlay"></div>
+
+
+                <div class="audit-modal-content">
+
+
+                    <div class="audit-modal-header">
+
+                        <div>
+
+                            <span>
+                                Audit Details
+                            </span>
+
+                            <h3 id="modalEmployee">
+                                Employee
+                            </h3>
+
+                        </div>
+
+
+                        <button class="audit-modal-close" id="closeAuditModal" type="button">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="audit-modal-body" id="auditModalBody">
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================
+    JAVASCRIPT
+====================================== -->
+
+    <script src="js/app.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/audit-log.js"></script>
+
+
+</body>
+
+</html>

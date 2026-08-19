@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAISI - Attendance</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+    SIDEBAR
+====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <h2>
+                    CAISI<span>Attend</span>
+                </h2>
+                <small>
+                    Employee System
+                </small>
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+            <p class="menu-title">
+                MAIN
+            </p>
+
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>
+                    Dashboard
+                </span>
+            </a>
+
+
+            <a href="employees.html" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>
+                    Employees
+                </span>
+            </a>
+
+
+            <a href="attendance.html" class="nav-item active">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>
+                    Attendance
+                </span>
+            </a>
+
+            <a href="audit-log.html" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>
+                    Audit Log
+                </span>
+            </a>
+
+            <p class="menu-title">
+                MANAGEMENT
+            </p>
+
+
+            <a href="departments.html" class="nav-item">
+                <i class="fa-solid fa-building"></i>
+                <span>
+                    Departments
+                </span>
+            </a>
+
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>
+                    Reports
+                </span>
+            </a>
+
+
+            <p class="menu-title">
+                SYSTEM
+            </p>
+
+
+            <a href="settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>
+                    Settings
+                </span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="user-profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+                <div class="user-info">
+
+                    <strong>
+                        Admin User
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+    MAIN
+====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>
+                        Attendance
+                    </h1>
+
+                    <p>
+                        Track employee attendance
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <div class="current-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate"></span>
+
+                </div>
+
+
+                <button class="icon-btn">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                </button>
+
+                <button type="button" id="connectDataFile" class="btn btn-primary">
+                    <i class="fa-solid fa-database"></i>
+                    Connect Data File
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+    CONTENT
+====================================== -->
+
+        <section class="dashboard">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="employees-page-header">
+
+                <div>
+
+                    <h2>
+                        Daily Attendance
+                    </h2>
+
+                    <p>
+                        Record and monitor employee attendance
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+    ATTENDANCE STATISTICS
+================================== -->
+
+            <div class="stats-grid attendance-stats">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span>
+                            Total Employees
+                        </span>
+
+                        <h2 id="attendanceTotal">
+                            0
+                        </h2>
+
+                        <p>
+                            Registered employees
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-icon blue">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span>
+                            Present
+                        </span>
+
+                        <h2 id="attendancePresent">
+                            0
+                        </h2>
+
+                        <p class="positive">
+                            Checked in today
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-icon green">
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span>
+                            Late
+                        </span>
+
+                        <h2 id="attendanceLate">
+                            0
+                        </h2>
+
+                        <p class="warning">
+                            Arrived late
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-icon orange">
+
+                        <i class="fa-solid fa-user-clock"></i>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span>
+                            Absent
+                        </span>
+
+                        <h2 id="attendanceAbsent">
+                            0
+                        </h2>
+
+                        <p class="negative">
+                            Not checked in
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-icon red">
+
+                        <i class="fa-solid fa-user-xmark"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 DATE + SEARCH
+            ================================== -->
+
+            <div class="card attendance-controls">
+
+                <div class="attendance-date-control">
+
+                    <label>
+                        <i class="fa-regular fa-calendar"></i>
+                        Attendance Date
+                    </label>
+
+                    <input type="date" id="attendanceDate">
+
+                </div>
+
+
+                <div class="attendance-search">
+
+                    <label>
+                        Search Employee
+                    </label>
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text" id="attendanceSearch" placeholder="Search by name or employee ID...">
+
+                    </div>
+
+                </div>
+
+
+                <button type="button" class="secondary-btn" id="todayButton">
+
+                    <i class="fa-solid fa-calendar-day"></i>
+
+                    Today
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 ATTENDANCE TABLE
+            ================================== -->
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Employee Attendance
+                        </h3>
+
+                        <p id="selectedDateText">
+                            Today's attendance
+                        </p>
+
+                    </div>
+
+
+                    <div class="attendance-summary">
+
+                        <span id="attendanceSummary">
+                            0 employees
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Employee
+                                </th>
+
+                                <th>
+                                    Department
+                                </th>
+
+                                <th>
+                                    Check In
+                                </th>
+
+                                <th>
+                                    Check Out
+                                </th>
+
+                                <th>
+                                    Working Hours
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="attendanceTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         CHECK IN / CHECK OUT MODAL
+    ====================================== -->
+
+    <div id="attendanceModal" class="modal-overlay">
+
+
+        <div class="modal attendance-modal">
+
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3 id="attendanceModalTitle">
+                        Check In
+                    </h3>
+
+                    <p id="attendanceModalEmployee">
+                        Employee attendance
+                    </p>
+
+                </div>
+
+
+                <button type="button" class="close-modal" id="closeAttendanceModal">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="attendance-modal-body">
+
+
+                <div class="attendance-clock">
+
+                    <i class="fa-solid fa-fingerprint"></i>
+
+                    <strong id="attendanceModalTime">
+                        00:00:00
+                    </strong>
+
+                    <span>
+                        Current time
+                    </span>
+
+                </div>
+
+
+                <div class="attendance-confirm-text" id="attendanceConfirmText">
+
+                    Are you sure you want to check in?
+
+                </div>
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button" class="secondary-btn" id="cancelAttendance">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="button" class="primary-btn" id="confirmAttendance">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Confirm
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- =====================================
+    EDIT ATTENDANCE MODAL
+====================================== -->
+
+    <div id="editAttendanceModal" class="modal-overlay">
+
+        <div class="modal attendance-modal">
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3>
+                        Edit Attendance
+                    </h3>
+
+                    <p id="editEmployeeName">
+                        Employee attendance
+                    </p>
+
+                </div>
+
+                <button type="button" class="close-modal" id="closeEditAttendanceModal">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <div class="attendance-modal-body">
+
+                <div class="form-group">
+
+                    <label>
+                        Attendance Date
+                    </label>
+
+                    <input type="date" id="editAttendanceDate">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Check In
+                    </label>
+
+                    <input type="time" id="editCheckIn">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Check Out
+                    </label>
+
+                    <input type="time" id="editCheckOut">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Reason
+                    </label>
+
+                    <textarea id="editAttendanceReason" rows="3" placeholder="Enter reason for manual adjustment...">
+                </textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button" class="secondary-btn" id="cancelEditAttendance">
+
+                    Cancel
+
+                </button>
+
+
+                <button type="button" class="primary-btn" id="saveEditAttendance">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/attendance.js"></script>
+
+</body>
+
+</html>

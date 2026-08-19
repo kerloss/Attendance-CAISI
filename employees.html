@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAISI Attend - Employees</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+    SIDEBAR
+====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-clock"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    CAISI<span>Attend</span>
+                </h2>
+
+                <small>
+                    Employee System
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+
+            <p class="menu-title">
+                MAIN
+            </p>
+
+
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>
+                    Dashboard
+                </span>
+            </a>
+
+
+            <a href="employees.html" class="nav-item active">
+                <i class="fa-solid fa-users"></i>
+                <span>
+                    Employees
+                </span>
+            </a>
+
+
+            <a href="attendance.html" class="nav-item">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>
+                    Attendance
+                </span>
+            </a>
+
+            <a href="audit-log.html" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>
+                    Audit Log
+                </span>
+            </a>
+
+            <p class="menu-title">
+                MANAGEMENT
+            </p>
+
+
+            <a href="departments.html" class="nav-item">
+                <i class="fa-solid fa-building"></i>
+                <span>
+                    Departments
+                </span>
+            </a>
+
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>
+                    Reports
+                </span>
+            </a>
+
+
+            <p class="menu-title">
+                SYSTEM
+            </p>
+
+
+            <a href="settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>
+                    Settings
+                </span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="user-profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+                <div class="user-info">
+
+                    <strong>
+                        Admin User
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>
+                        Employees
+                    </h1>
+
+                    <p>
+                        Manage your employees
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <div class="current-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+
+                <button class="icon-btn">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <button type="button" id="connectDataFile" class="btn btn-primary">
+                    <i class="fa-solid fa-database"></i>
+                    Connect Data File
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             EMPLOYEE CONTENT
+        ====================================== -->
+
+        <section class="dashboard">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="employees-page-header">
+
+                <div>
+
+                    <h2>Employee Directory</h2>
+
+                    <p>Add, edit and manage employees</p>
+
+                </div>
+
+
+                <button type="button" class="primary-btn" id="addEmployeeBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Employee
+
+                </button>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="card employee-filters">
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text" id="searchEmployee" placeholder="Search employee...">
+
+                </div>
+
+
+                <select id="departmentFilter">
+
+                    <option value="all">
+                        All Departments
+                    </option>
+
+                </select>
+
+
+                <select id="statusFilter">
+
+                    <option value="all">
+                        All Status
+                    </option>
+
+                    <option value="Active">
+                        Active
+                    </option>
+
+                    <option value="Inactive">
+                        Inactive
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- EMPLOYEES TABLE -->
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            All Employees
+                        </h3>
+
+                        <p>
+
+                            <span id="employeeCount">
+                                0
+                            </span>
+
+                            employees found
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Employee
+                                </th>
+
+                                <th>
+                                    Department
+                                </th>
+
+                                <th>
+                                    Position
+                                </th>
+
+                                <th>
+                                    Phone
+                                </th>
+
+                                <th>
+                                    Join Date
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="employeesTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         MODAL
+    ====================================== -->
+
+    <div id="employeeModal" class="modal-overlay">
+
+
+        <div class="modal">
+
+
+            <!-- MODAL HEADER -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3 id="modalTitle">
+                        Add Employee
+                    </h3>
+
+                    <p>
+                        Employee information
+                    </p>
+
+                </div>
+
+
+                <button type="button" class="close-modal" id="closeModal">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- FORM -->
+
+            <form id="employeeForm">
+
+
+                <input type="hidden" id="employeeId">
+
+
+                <div class="form-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Full Name *
+                        </label>
+
+                        <input type="text" id="employeeName" placeholder="Ahmed Ali" required>
+
+                    </div>
+
+
+                    <!-- CODE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Employee ID *
+                        </label>
+
+                        <input type="text" id="employeeCode" placeholder="EMP001" required>
+
+                    </div>
+
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Department *
+                        </label>
+
+                        <select id="employeeDepartment" required>
+
+                            <option value="">
+                                Select Department
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- POSITION -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Position *
+                        </label>
+
+                        <input type="text" id="employeePosition" placeholder="Software Developer" required>
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Phone
+                        </label>
+
+                        <input type="tel" id="employeePhone" placeholder="01012345678">
+
+                    </div>
+
+
+                    <!-- JOIN DATE -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Join Date
+                        </label>
+
+                        <input type="date" id="employeeJoinDate">
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Status
+                        </label>
+
+                        <select id="employeeStatus">
+
+                            <option value="Active">
+                                Active
+                            </option>
+
+                            <option value="Inactive">
+                                Inactive
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MODAL FOOTER -->
+
+                <div class="modal-footer">
+
+
+                    <button type="button" class="secondary-btn" id="cancelModal">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button type="submit" class="primary-btn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save Employee
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+        ONLY EMPLOYEES JS
+    ====================================== -->
+    <script src="js/app.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/employees.js"></script>
+
+</body>
+
+</html>

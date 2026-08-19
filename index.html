@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAISI Attend - Dashboard</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================
+    SIDEBAR
+========================================== -->
+
+    <aside class="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <h2>
+                    CAISI<span>Attend</span>
+                </h2>
+                <small>
+                    Employee System
+                </small>
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation">
+
+
+            <p class="menu-title">
+                MAIN
+            </p>
+
+
+            <!-- Dashboard -->
+
+            <a href="index.html" class="nav-item active">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>
+                    Dashboard
+                </span>
+            </a>
+
+
+            <!-- Employees -->
+
+            <a href="employees.html" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>
+                    Employees
+                </span>
+            </a>
+
+
+            <!-- Attendance -->
+
+            <a href="attendance.html" class="nav-item">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>
+                    Attendance
+                </span>
+            </a>
+
+
+            <!-- Audit Log -->
+
+            <a href="audit-log.html" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>
+                    Audit Log
+                </span>
+            </a>
+
+
+            <p class="menu-title">
+                MANAGEMENT
+            </p>
+
+
+            <!-- Departments -->
+
+            <a href="departments.html" class="nav-item">
+                <i class="fa-solid fa-building"></i>
+                <span>
+                    Departments
+                </span>
+            </a>
+
+
+            <!-- Reports -->
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>
+                    Reports
+                </span>
+            </a>
+
+
+            <p class="menu-title">
+                SYSTEM
+            </p>
+
+
+            <!-- Settings -->
+
+            <a href="settings.html" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>
+                    Settings
+                </span>
+            </a>
+
+        </nav>
+
+
+        <!-- SIDEBAR FOOTER -->
+
+        <div class="sidebar-footer">
+
+            <div class="user-profile">
+
+
+                <div class="avatar">
+                    AD
+                </div>
+
+
+                <div class="user-info">
+
+                    <strong>
+                        Admin User
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+
+                <button class="logout-btn" type="button">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+
+        <!-- =====================================
+             TOPBAR
+        ====================================== -->
+
+        <header class="topbar">
+
+
+            <div class="page-title">
+
+
+                <div>
+
+                    <h1>
+                        Dashboard
+                    </h1>
+
+                    <p>
+                        Welcome back, Admin 👋
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOPBAR ACTIONS -->
+
+            <div class="topbar-actions">
+
+
+                <!-- DATE -->
+
+                <div class="current-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate">
+                        --
+                    </span>
+
+                </div>
+
+
+                <!-- THEME -->
+
+                <button class="icon-btn" id="themeToggle" type="button" title="Toggle Theme">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+
+                <!-- NOTIFICATION -->
+
+                <button class="icon-btn notification" type="button">
+
+                    <i class="fa-regular fa-bell"></i>
+
+                    <span class="notification-dot"></span>
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================
+             DASHBOARD
+        ====================================== -->
+
+        <section class="dashboard">
+
+
+            <!-- =================================
+                 STATISTICS
+            ================================== -->
+
+            <div class="stats-grid">
+
+
+                <!-- TOTAL EMPLOYEES -->
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span>
+                            Total Employees
+                        </span>
+
+                        <h2 id="totalEmployees">
+                            0
+                        </h2>
+
+                        <p class="positive">
+
+                            <i class="fa-solid fa-users"></i>
+
+                            Active employees
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-icon blue">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PRESENT -->
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span>
+                            Present Today
+                        </span>
+
+                        <h2 id="presentToday">
+                            0
+                        </h2>
+
+                        <p class="positive">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                            Checked in today
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-icon green">
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ABSENT -->
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span>
+                            Absent Today
+                        </span>
+
+                        <h2 id="absentToday">
+                            0
+                        </h2>
+
+                        <p class="negative">
+
+                            <i class="fa-solid fa-user-xmark"></i>
+
+                            No attendance record
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-icon red">
+
+                        <i class="fa-solid fa-user-xmark"></i>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- LATE -->
+
+                <div class="stat-card">
+
+                    <div class="stat-info">
+
+                        <span>
+                            Late Today
+                        </span>
+
+                        <h2 id="lateToday">
+                            0
+                        </h2>
+
+                        <p class="warning">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            Needs attention
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-icon orange">
+
+                        <i class="fa-solid fa-user-clock"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 MAIN GRID
+            ================================== -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- =================================
+                     ATTENDANCE OVERVIEW
+                ================================== -->
+
+                <div class="card attendance-overview">
+
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Attendance Overview
+                            </h3>
+
+                            <p>
+                                Employee attendance statistics
+                            </p>
+
+                        </div>
+
+
+                        <select id="periodSelect">
+
+                            <option value="week">
+                                This Week
+                            </option>
+
+                            <option value="month">
+                                This Month
+                            </option>
+
+                            <option value="year">
+                                This Year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="chart-container">
+
+                        <canvas id="attendanceChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- =================================
+                     QUICK ATTENDANCE
+                ================================== -->
+
+                <div class="card quick-attendance">
+
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h3>
+                                Quick Attendance
+                            </h3>
+
+                            <p>
+                                Record employee attendance
+                            </p>
+
+                        </div>
+
+
+                        <i class="fa-solid fa-fingerprint card-header-icon"></i>
+
+                    </div>
+
+
+
+                    <!-- CURRENT TIME -->
+
+                    <div class="attendance-time">
+
+                        <span>
+                            Current Time
+                        </span>
+
+
+                        <strong id="currentTime">
+                            00:00:00 AM
+                        </strong>
+
+
+                        <small id="currentDay">
+                            --
+                        </small>
+
+                    </div>
+
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="attendance-actions">
+
+
+                        <button class="attendance-btn check-in" id="dashboardCheckIn" type="button">
+
+                            <i class="fa-solid fa-right-to-bracket"></i>
+
+
+                            <div>
+
+                                <strong>
+                                    Check In
+                                </strong>
+
+                                <span>
+                                    Start your workday
+                                </span>
+
+                            </div>
+
+                        </button>
+
+
+
+                        <button class="attendance-btn check-out" id="dashboardCheckOut" type="button">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+
+                            <div>
+
+                                <strong>
+                                    Check Out
+                                </strong>
+
+                                <span>
+                                    End your workday
+                                </span>
+
+                            </div>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 RECENT ATTENDANCE
+            ================================== -->
+
+            <div class="card recent-attendance">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Recent Attendance
+                        </h3>
+
+                        <p>
+                            Today's employee attendance records
+                        </p>
+
+                    </div>
+
+
+                    <a href="attendance.html" class="view-all">
+
+                        View All
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="table-container">
+
+                    <table>
+
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Employee
+                                </th>
+
+                                <th>
+                                    Department
+                                </th>
+
+                                <th>
+                                    Check In
+                                </th>
+
+                                <th>
+                                    Check Out
+                                </th>
+
+                                <th>
+                                    Working Hours
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <!-- IMPORTANT
+                             JavaScript fills this -->
+
+                        <tbody id="attendanceTable">
+
+                            <tr>
+
+                                <td colspan="6" style="text-align:center;">
+
+                                    Loading attendance...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 RECENT AUDIT ACTIVITY
+            ================================== -->
+
+            <div class="card recent-audit">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Recent Activity
+                        </h3>
+
+                        <p>
+                            Latest attendance modifications
+                        </p>
+
+                    </div>
+
+
+                    <a href="audit-log.html" class="view-all">
+
+                        View All
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="audit-preview" id="recentAuditLogs">
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        <p>
+                            Loading activity...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+
+<!-- =========================================
+    CHART.JS
+========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<!-- =========================================
+    DASHBOARD JAVASCRIPT
+========================================== -->
+
+    <script src="js/theme.js"></script>
+    <script src="js/app.js"></script>
+
+
+</body>
+
+</html>

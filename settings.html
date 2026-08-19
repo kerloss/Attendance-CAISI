@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAISI Attend - Settings</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+
+                <h2>
+                    CAISI<span>Attend</span>
+                </h2>
+
+                <small>
+                    Employee System
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+            <p class="menu-title">
+                MAIN
+            </p>
+
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="employees.html" class="nav-item">
+                <i class="fa-solid fa-users"></i>
+                <span>Employees</span>
+            </a>
+
+            <a href="attendance.html" class="nav-item">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Attendance</span>
+            </a>
+
+            <a href="audit-log.html" class="nav-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Audit Log</span>
+            </a>
+
+
+            <p class="menu-title">
+                MANAGEMENT
+            </p>
+
+            <a href="departments.html" class="nav-item">
+                <i class="fa-solid fa-building"></i>
+                <span>Departments</span>
+            </a>
+
+            <a href="reports.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Reports</span>
+            </a>
+
+
+            <p class="menu-title">
+                SYSTEM
+            </p>
+
+            <a href="settings.html" class="nav-item active">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="user-profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+                <div class="user-info">
+
+                    <strong>
+                        Admin User
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>
+                        Settings
+                    </h1>
+
+                    <p>
+                        Configure your Attendify system
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <div class="current-date">
+
+                    <i class="fa-regular fa-calendar"></i>
+
+                    <span id="currentDate"></span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             SETTINGS
+        ====================================== -->
+
+        <section class="dashboard">
+
+
+            <!-- GENERAL -->
+
+            <div class="card settings-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            <i class="fa-solid fa-sliders"></i>
+                            General Settings
+                        </h3>
+
+                        <p>
+                            Basic system information
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            System Name
+                        </label>
+
+                        <input type="text" id="systemName" placeholder="Attendify">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Company Name
+                        </label>
+
+                        <input type="text" id="companyName" placeholder="Your Company">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Administrator Name
+                        </label>
+
+                        <input type="text" id="adminName" placeholder="Admin User">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE -->
+
+            <div class="card settings-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            <i class="fa-solid fa-calendar-check"></i>
+                            Attendance Settings
+                        </h3>
+
+                        <p>
+                            Configure working hours and late rules
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Work Start Time
+                        </label>
+
+                        <input type="time" id="workStartTime">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Work End Time
+                        </label>
+
+                        <input type="time" id="workEndTime">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Grace Period (Minutes)
+                        </label>
+
+                        <input type="number" id="gracePeriod" min="0" max="120">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPEARANCE -->
+
+            <div class="card settings-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            <i class="fa-solid fa-palette"></i>
+                            Appearance
+                        </h3>
+
+                        <p>
+                            Customize system appearance
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>
+                            Theme
+                        </label>
+
+                        <select id="theme">
+
+                            <option value="light">
+                                Light
+                            </option>
+
+                            <option value="dark">
+                                Dark
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SAVE -->
+
+            <div class="settings-actions">
+
+                <button type="button" class="primary-btn" id="saveSettings">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Settings
+
+                </button>
+
+            </div>
+
+
+            <!-- DANGER ZONE -->
+
+            <div class="card settings-card danger-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            System Data
+                        </h3>
+
+                        <p>
+                            Manage stored system data
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="danger-actions">
+
+
+                    <button type="button" class="secondary-btn" id="clearAttendance">
+
+                        <i class="fa-solid fa-calendar-xmark"></i>
+
+                        Clear Attendance
+
+                    </button>
+
+
+                    <button type="button" class="secondary-btn" id="clearAudit">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        Clear Audit Logs
+
+                    </button>
+
+
+                    <button type="button" class="danger-btn" id="resetSystem">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Reset Entire System
+
+                    </button>
+
+                    <button id="backupBtn" class="btn btn-primary">
+                        <i class="fas fa-database"></i>
+                        Backup Data
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+<!-- =====================================
+    JAVASCRIPT
+====================================== -->
+    <script src="js/theme.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/backup.js"></script>
+
+</body>
+
+</html>

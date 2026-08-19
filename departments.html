@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CAISI Attend - Departments</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ============================================
+     SIDEBAR
+============================================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+
+                <i class="fa-solid fa-clock"></i>
+
+            </div>
+
+            <div>
+
+                <h2>
+                    CAISI<span>Attend</span>
+                </h2>
+
+                <small>
+                    Employee System
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <nav class="navigation">
+
+
+            <p class="menu-title">
+                MAIN
+            </p>
+
+
+            <a href="index.html" class="nav-item">
+
+                <i class="fa-solid fa-chart-pie"></i>
+
+                <span>
+                    Dashboard
+                </span>
+
+            </a>
+
+
+            <a href="employees.html" class="nav-item">
+
+                <i class="fa-solid fa-users"></i>
+
+                <span>
+                    Employees
+                </span>
+
+            </a>
+
+
+            <a href="attendance.html" class="nav-item">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <span>
+                    Attendance
+                </span>
+
+            </a>
+
+
+            <a href="audit-log.html" class="nav-item">
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                <span>
+                    Audit Log
+                </span>
+
+            </a>
+
+
+            <p class="menu-title">
+                MANAGEMENT
+            </p>
+
+
+            <a href="departments.html" class="nav-item active">
+
+                <i class="fa-solid fa-building"></i>
+
+                <span>
+                    Departments
+                </span>
+
+            </a>
+
+
+            <a href="reports.html" class="nav-item">
+
+                <i class="fa-solid fa-chart-column"></i>
+
+                <span>
+                    Reports
+                </span>
+
+            </a>
+
+
+            <p class="menu-title">
+                SYSTEM
+            </p>
+
+
+            <a href="settings.html" class="nav-item">
+
+                <i class="fa-solid fa-gear"></i>
+
+                <span>
+                    Settings
+                </span>
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-footer">
+
+            <div class="user-profile">
+
+                <div class="avatar">
+                    AD
+                </div>
+
+                <div class="user-info">
+
+                    <strong>
+                        Admin User
+                    </strong>
+
+                    <span>
+                        Administrator
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ============================================
+     MAIN CONTENT
+============================================= -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="page-title">
+
+                <div>
+
+                    <h1>
+                        Departments
+                    </h1>
+
+                    <p>
+                        Manage your company departments
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-actions">
+
+                <div class="current-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span id="currentDate"></span>
+                </div>
+
+
+                <button class="icon-btn">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <button type="button" id="connectDataFile" class="btn btn-primary">
+                    <i class="fa-solid fa-database"></i>
+                    Connect Data File
+                </button>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ============================================
+         DASHBOARD
+    ============================================= -->
+
+        <section class="dashboard">
+
+
+            <!-- PAGE HEADER -->
+
+            <div class="employees-page-header">
+
+                <div>
+
+                    <h2>
+                        Department Management
+                    </h2>
+
+                    <p>
+                        Add, edit and manage company departments
+                    </p>
+
+                </div>
+
+
+                <button type="button" class="primary-btn" id="addDepartmentBtn">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add Department
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ============================================
+             STATISTICS
+        ============================================= -->
+
+            <div class="stats-grid">
+
+
+                <!-- TOTAL -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-building"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Departments
+                        </span>
+
+                        <strong id="totalDepartments">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVE -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Active Departments
+                        </span>
+
+                        <strong id="activeDepartments">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INACTIVE -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-circle-xmark"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Inactive Departments
+                        </span>
+
+                        <strong id="inactiveDepartments">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMPLOYEES -->
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+
+                        <i class="fa-solid fa-users"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Employees
+                        </span>
+
+                        <strong id="totalDepartmentEmployees">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ============================================
+             DEPARTMENT TABLE
+        ============================================= -->
+
+            <div class="card">
+
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            All Departments
+                        </h3>
+
+                        <p>
+
+                            <span id="departmentCount">
+                                0
+                            </span>
+
+                            departments found
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- SEARCH -->
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text" id="searchDepartment" placeholder="Search department...">
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Department
+                                </th>
+
+                                <th>
+                                    Code
+                                </th>
+
+                                <th>
+                                    Employees
+                                </th>
+
+                                <th>
+                                    Description
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="departmentsTable">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ============================================
+     ADD / EDIT DEPARTMENT MODAL
+============================================= -->
+
+    <div id="departmentModal" class="modal-overlay">
+
+
+        <div class="modal">
+
+
+            <!-- HEADER -->
+
+            <div class="modal-header">
+
+                <div>
+
+                    <h3 id="departmentModalTitle">
+                        Add Department
+                    </h3>
+
+                    <p>
+                        Department information
+                    </p>
+
+                </div>
+
+
+                <button type="button" class="close-modal" id="closeDepartmentModal">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </div>
+
+
+
+            <!-- FORM -->
+
+            <form id="departmentForm">
+
+
+                <input type="hidden" id="departmentId">
+
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Department Name *
+                    </label>
+
+                    <input type="text" id="departmentName" placeholder="Operations" required>
+
+                </div>
+
+
+
+                <!-- CODE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Department Code *
+                    </label>
+
+                    <input type="text" id="departmentCode" placeholder="OPS" maxlength="10" required>
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label>
+                        Description
+                    </label>
+
+                    <textarea id="departmentDescription" placeholder="Department description..." rows="4"></textarea>
+
+                </div>
+
+
+
+                <!-- STATUS -->
+
+                <div class="form-group">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select id="departmentStatus">
+
+                        <option value="Active">
+                            Active
+                        </option>
+
+                        <option value="Inactive">
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer">
+
+
+                    <button type="button" class="secondary-btn" id="cancelDepartmentModal">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button type="submit" class="primary-btn">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save Department
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ============================================
+     JAVASCRIPT
+============================================= -->
+    <script src="js/app.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/departments.js"></script>
+
+</body>
+
+</html>
